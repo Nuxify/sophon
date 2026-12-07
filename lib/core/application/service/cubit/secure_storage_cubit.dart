@@ -1,10 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sophon/core/domain/repository/secure_storage_repository.dart';
 
-class SecureStorageCubit extends Cubit<void> {
-  SecureStorageCubit({required this.storage}) : super(null);
-  final ISecureStorageRepository storage;
-
+class SecureStorageCubit({required final ISecureStorageRepository storage}) extends Cubit<void> {
+  this : super(null);
   Future<String?> read({required String key}) => storage.read(key: key);
 
   Future<void> write({required String key, required String value}) =>

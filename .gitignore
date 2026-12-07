@@ -57,3 +57,4 @@ app.*.map.json
 *.gen.dart
 android/app/build/
 /lib/gen
+.env
