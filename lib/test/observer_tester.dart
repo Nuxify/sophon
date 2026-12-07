@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 typedef OnObservation = void Function(
   Route<dynamic>? route,
@@ -10,7 +10,7 @@ typedef OnObservation = void Function(
 );
 
 /// A trivial observer for testing the navigator.
-class TestObserver extends NavigatorObserver {
+class TestObserver() extends NavigatorObserver {
   OnObservation? onPushed;
   OnObservation? onPopped;
   OnObservation? onRemoved;

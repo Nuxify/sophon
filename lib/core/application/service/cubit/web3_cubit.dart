@@ -1,6 +1,7 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reown_appkit/reown_appkit.dart';
 import 'package:sophon/configs/web3_config.dart';
 import 'package:sophon/internal/enums.dart';
@@ -8,8 +9,8 @@ import 'package:sophon/internal/web3_contract.dart';
 
 part 'web3_state.dart';
 
-class Web3Cubit extends Cubit<Web3State> {
-  Web3Cubit() : super(const Web3State());
+class Web3Cubit() extends Cubit<Web3State> {
+  this : super(const Web3State());
 
   late ReownAppKitModal w3mService;
 
@@ -73,8 +74,7 @@ class Web3Cubit extends Cubit<Web3State> {
         projectId: 'ca39991258c8cb8f99a5ff8eae88b6c5',
         metadata: const PairingMetadata(
           name: 'Sophon',
-          description:
-              'A Flutter template for building amazing decentralized applications.',
+          description: 'A Flutter template for building amazing decentralized applications.',
           url: url,
           icons: <String>[
             'https://files-nuximart.sgp1.cdn.digitaloceanspaces.com/nuxify-website/blog/images/Nuxify-logo.png',
@@ -136,9 +136,7 @@ class Web3Cubit extends Cubit<Web3State> {
           deployedContract: await deployedGreeterContract,
           functionName: setGreetingFunction,
           parameters: <String>[text],
-          transaction: Transaction(
-            from: EthereumAddress.fromHex(sender),
-          ),
+          transaction: Transaction(from: EthereumAddress.fromHex(sender)),
         );
       }
     } catch (e) {

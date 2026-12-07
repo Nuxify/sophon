@@ -1,9 +1,11 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as flutter_material;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nuxify_widgetbook_core/indicators/widget_loader.dart';
 import 'package:nuxify_widgetbook_core/input/filled_textfield.dart';
 import 'package:nuxify_widgetbook_core/views/alert_dialog.dart';
@@ -16,14 +18,12 @@ import 'package:sophon/gen/fonts.gen.dart';
 import 'package:sophon/internal/enums.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
-
+class const HomeScreen({super.key}) extends StatefulWidget {
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState() extends State<HomeScreen> {
   final TextEditingController greetingTextController = TextEditingController();
 
   late Timer timer;
@@ -263,7 +263,11 @@ class _HomeScreenState extends State<HomeScreen> {
                               custom: SizedBox(
                                 width: width,
                                 child: FilledButton.icon(
-                                  onPressed: () => w3mService!.openModalView(),
+                                  onPressed: () {
+                                    if (!w3mService!.isOpen) {
+                                      w3mService!.openModalView();
+                                    }
+                                  },
                                   style: ButtonStyle(
                                     backgroundColor: WidgetStateProperty.all(
                                       kPink,
@@ -318,8 +322,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         context: context,
                                         builder: (_) => AppAlertDialog(
                                           title: 'Disconnect Wallet',
-                                          bodyText:
-                                              'Are you sure you want to disconnect your wallet?',
+                                          bodyText: 'Are you sure you want to disconnect your wallet?',
                                           actionButton: FilledButton(
                                             style: ButtonStyle(
                                               backgroundColor:
@@ -369,18 +372,28 @@ class _HomeScreenState extends State<HomeScreen> {
                                       child: Semantics(
                                         textField: true,
                                         label: 'Update the contract input',
-                                        child: FilledTextField(
-                                          borderRadius: 8,
-                                          hintText: 'Update the contract...',
-                                          hintStyle: const TextStyle(
-                                            color: Colors.white30,
-                                            fontSize: 13,
+                                        child: flutter_material.Theme(
+                                          data:
+                                              flutter_material.ThemeData.dark(),
+                                          child: flutter_material.Material(
+                                            color: flutter_material
+                                                .Colors
+                                                .transparent,
+                                            child: FilledTextField(
+                                              borderRadius: 8,
+                                              hintText:
+                                                  'Update the contract...',
+                                              hintStyle: const TextStyle(
+                                                color: Colors.white30,
+                                                fontSize: 13,
+                                              ),
+                                              controller:
+                                                  greetingTextController,
+                                              fillColor: Colors.white
+                                                  .withValues(alpha: 0.05),
+                                              isDense: true,
+                                            ),
                                           ),
-                                          controller: greetingTextController,
-                                          fillColor: Colors.white.withValues(
-                                            alpha: 0.05,
-                                          ),
-                                          isDense: true,
                                         ),
                                       ),
                                     ),

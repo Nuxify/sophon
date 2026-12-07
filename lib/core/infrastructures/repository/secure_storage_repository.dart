@@ -1,15 +1,12 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:sophon/core/domain/repository/secure_storage_repository.dart';
 
-class SecureStorageRepository implements ISecureStorageRepository {
+class SecureStorageRepository() implements ISecureStorageRepository {
   final FlutterSecureStorage _storage = const FlutterSecureStorage();
 
   @override
   Future<void> write({required String key, required String? value}) =>
-      _storage.write(
-        key: key,
-        value: value,
-      );
+      _storage.write(key: key, value: value);
 
   @override
   Future<String?> read({required String key}) => _storage.read(key: key);

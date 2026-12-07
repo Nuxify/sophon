@@ -1,15 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sophon/core/module/home/interfaces/screens/home_screen.dart';
 import 'package:sophon/gen/assets.gen.dart';
 
-class AuthenticationScreen extends StatefulWidget {
-  const AuthenticationScreen({super.key});
-
+class const AuthenticationScreen({super.key}) extends StatefulWidget {
   @override
   State<AuthenticationScreen> createState() => _AuthenticationScreenState();
 }
 
-class _AuthenticationScreenState extends State<AuthenticationScreen> {
+class _AuthenticationScreenState() extends State<AuthenticationScreen> {
   @override
   void initState() {
     super.initState();
@@ -17,9 +15,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
       if (mounted) {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute<dynamic>(
-            builder: (_) => const HomeScreen(),
-          ),
+          MaterialPageRoute<dynamic>(builder: (_) => const HomeScreen()),
         );
       }
     });
@@ -60,10 +56,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                 padding: EdgeInsets.only(bottom: 20),
                 child: Text(
                   'Interact with a Smart Contract by connecting your wallet',
-                  style: TextStyle(
-                    fontSize: 28,
-                    color: Colors.white,
-                  ),
+                  style: TextStyle(fontSize: 28, color: Colors.white),
                 ),
               ),
             ],
