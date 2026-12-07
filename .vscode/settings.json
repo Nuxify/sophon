@@ -1,5 +1,5 @@
 {
-  "dart.flutterSdkPath": ".fvm/versions/3.50.0",
+  "dart.flutterSdkPath": ".fvm/versions/3.50.1",
   "dart.env": {
     "FLUTTER_SWIFT_PACKAGE_MANAGER": "false"
   }
