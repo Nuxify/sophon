@@ -9,10 +9,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_localizations:
-    sdk: flutter
   flutter_bloc: ^9.1.1
   flutter_dotenv: ^6.0.1
+  flutter_localizations:
+    sdk: flutter
   flutter_secure_storage: ^10.3.4
   http: ^1.6.0
   intl: ^0.20.3
@@ -45,7 +45,6 @@ flutter:
 
   assets:
     - .env
-    - config.env
     - lib/core/infrastructures/contracts/staging/greeter.abi.json
     - assets/images/
 

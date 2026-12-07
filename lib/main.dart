@@ -13,7 +13,7 @@ import 'package:sophon/core/module/auth/interfaces/screens/authentication_screen
 
 Future<void> main() async {
   /// Load env file
-  await dotenv.load(fileName: 'config.env');
+  await dotenv.load();
 
   runApp(const MyApp());
 }
